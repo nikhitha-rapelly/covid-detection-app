@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID Prediction from Lung CT Scan</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif, sans-serif;
+            background-color:beige;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            
+        }
+
+        h1 {
+            color: #333333;
+            margin-top: 50px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        input[type="file"] {
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #555;
+        }
+    </style>
+</head>
+<body data-bs-theme="light">
+    <h1>COVID Prediction from Lung CT Scan</h1>
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <input type="file" name="ct_scan_image" accept="image/*" required>
+        <button type="submit">Predict</button>
+    </form>
+    <div style="height: 200px;">
+        <img id="imagePreview" style="display: none; margin-top: 20px;" width="150" alt="Image Preview">
+    </div>
+    <br>
+    <input type="submit" class="btn btn-primary btn-lg" value="Submit">
+</form>
+<div id="result" style="margin-top: 20px;font-family: 'New Amsterdam';">
+    
+    <!-- The result from the prediction will be displayed here -->
+</div>
+
+    
+    <style>
+        body{
+
+            background-image:url("https://www.gannett-cdn.com/-mm-/9e1f6e2ee20f44aa1f3be4f71e9f3e52b6ae2c7e/c=0-110-2121-1303/local/-/media/2021/10/07/USATODAY/usatsports/MotleyFool-TMOT-7ed03a6c-covid-test.jpg?width=2121&height=1193&fit=crop&format=pjpg&auto=webp");
+            background-repeat: no-repeat;
+            height: 100%;
+            background-position: center;
+            background-size: cover;
+        }
+        </style>
+
+    <script>
+        const form = document.querySelector('form');
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const response = await fetch('/pred', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+            document.getElementById('result').innerText = result.message + 
+              (result.confidence ? ` (Confidence: ${result.confidence.toFixed(2)}%)` : '');
+        };
+    </script>
+</body>
+</html>
